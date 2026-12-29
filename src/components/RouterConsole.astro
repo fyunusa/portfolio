@@ -1,0 +1,194 @@
+---
+import { EXPERTS } from '../lib/router';
+
+const prompts = ['What do you research?', 'Can you fix our slow API?', 'Show me something you built', 'Are you hireable?'];
+---
+
+<div class="router">
+	<form id="router-form" class="box flex flex-col gap-3 p-3 sm:flex-row" autocomplete="off">
+		<label for="router-input" class="sr-only">Your prompt</label>
+		<input
+			id="router-input"
+			name="prompt"
+			maxlength="160"
+			placeholder="Type anything. e.g. why is our database slow?"
+			class="min-w-0 flex-1 bg-transparent px-2 py-2 font-mono text-base outline-offset-0"
+		/>
+		<button type="submit" class="btn btn-solid">Route →</button>
+	</form>
+
+	<div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+		<div class="flex flex-wrap gap-2">
+			{prompts.map((p) => <button type="button" class="btn" data-prompt={p}>{p}</button>)}
+		</div>
+		<div class="label flex flex-wrap items-center gap-5">
+			<label class="flex items-center gap-2">
+				Temperature
+				<input id="router-temp" type="range" min="0.1" max="4" step="0.1" value="1" class="w-28 accent-(--hot)" />
+				<output id="router-temp-out" class="w-7">1.0</output>
+			</label>
+			<label class="flex items-center gap-2">
+				<input id="router-balance" type="checkbox" class="h-4 w-4 accent-(--hot)" />
+				Load balancing
+			</label>
+		</div>
+	</div>
+
+	<p id="router-tokens" class="mt-6 min-h-7 font-mono text-sm" aria-hidden="true"></p>
+
+	<svg class="hidden h-20 w-full lg:block" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+		{EXPERTS.map((e, i) => (
+			<path data-wire={i} d={`M200 0 C200 45 ${50 + i * 100} 35 ${50 + i * 100} 80`} fill="none" stroke="#12110d" stroke-width="1" stroke-opacity="0.25" vector-effect="non-scaling-stroke" />
+		))}
+	</svg>
+
+	<ol class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+		{EXPERTS.map((e, i) => (
+			<li class="expert border-2 border-ink bg-card p-3 transition-transform" data-expert={i} style={`--c:${e.color}`}>
+				<div class="flex items-baseline justify-between gap-2">
+					<span class="label">E{i}</span>
+					<span class="label" data-prob>25%</span>
+				</div>
+				<p class="display mt-1 text-2xl sm:text-3xl">{e.name}</p>
+				<p class="label opacity-80">{e.tagline}</p>
+				<div class="mt-3 h-2.5 border-2 border-current"><div data-bar class="h-full w-1/4 bg-current"></div></div>
+				<p class="label mt-2 opacity-70">picked <span data-usage>0</span>×</p>
+			</li>
+		))}
+	</ol>
+
+	<div id="router-output" class="mt-8 grid gap-6 md:grid-cols-2" aria-hidden="true"></div>
+	<p id="router-live" class="sr-only" aria-live="polite"></p>
+
+	<noscript>
+		<ul class="mt-8 grid gap-4 md:grid-cols-2">
+			{EXPERTS.map((e) => <li class="box p-4"><strong>{e.name}.</strong> {e.fallback.text}</li>)}
+		</ul>
+	</noscript>
+
+	<p class="label mt-6 opacity-70">
+		Honest label: this is a toy. Keyword scores → softmax → top-2, all in your browser. No LLM, nothing is sent anywhere.
+	</p>
+</div>
+
+<style>
+	.expert[data-on] {
+		background: var(--c);
+		color: #fff;
+		box-shadow: 6px 6px 0 var(--color-ink);
+		transform: translate(-3px, -3px);
+	}
+	[data-wire][data-on] {
+		stroke-dasharray: 8 5;
+		animation: flow 0.5s linear infinite;
+	}
+	@keyframes flow {
+		to { stroke-dashoffset: -13; }
+	}
+</style>
+
+<script>
+	import { EXPERTS, route } from '../lib/router';
+
+	const $ = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
+	const form = $<HTMLFormElement>('#router-form');
+	const input = $<HTMLInputElement>('#router-input');
+	const temp = $<HTMLInputElement>('#router-temp');
+	const balance = $<HTMLInputElement>('#router-balance');
+	const output = $<HTMLElement>('#router-output');
+	const tokensEl = $<HTMLElement>('#router-tokens');
+	const live = $<HTMLElement>('#router-live');
+	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	const usage = [0, 0, 0, 0];
+	let last = 'who are you?';
+	let timers: number[] = [];
+
+	const el = (tag: string, className: string, text = '') => {
+		const node = document.createElement(tag);
+		node.className = className;
+		node.textContent = text;
+		return node;
+	};
+
+	function type(node: HTMLElement, text: string) {
+		if (still) {
+			node.textContent = text;
+			return;
+		}
+		const words = text.split(' ');
+		words.forEach((_, i) => {
+			timers.push(window.setTimeout(() => (node.textContent = words.slice(0, i + 1).join(' ')), i * 28));
+		});
+	}
+
+	// `count` is false when only re-weighting (slider drag), so usage stays honest.
+	function run(text: string, { count = true, animate = true } = {}) {
+		last = text;
+		timers.forEach(clearTimeout);
+		timers = [];
+		const result = route(text, { temperature: Number(temp.value), usage, balance: balance.checked });
+		if (count) result.picks.forEach((p) => usage[p.expert.id]++);
+
+		tokensEl.replaceChildren(
+			el('span', 'label mr-2', 'tokens'),
+			...result.tokens.map((t) => el('span', 'mr-1 mb-1 inline-block border border-ink bg-card px-1.5', t)),
+		);
+
+		document.querySelectorAll<HTMLElement>('[data-expert]').forEach((card, i) => {
+			const percent = Math.round(result.probs[i] * 100);
+			card.toggleAttribute('data-on', result.picks.some((p) => p.expert.id === i));
+			card.querySelector('[data-prob]')!.textContent = `${percent}%`;
+			card.querySelector<HTMLElement>('[data-bar]')!.style.width = `${percent}%`;
+			card.querySelector('[data-usage]')!.textContent = String(usage[i]);
+		});
+
+		document.querySelectorAll<SVGPathElement>('[data-wire]').forEach((wire, i) => {
+			const pick = result.picks.find((p) => p.expert.id === i);
+			wire.toggleAttribute('data-on', Boolean(pick));
+			wire.setAttribute('stroke', pick ? EXPERTS[i].color : '#12110d');
+			wire.setAttribute('stroke-width', pick ? String(2 + pick.weight * 8) : '1');
+			wire.setAttribute('stroke-opacity', pick ? '1' : '0.25');
+		});
+
+		document.documentElement.style.setProperty('--hot', result.picks[0].expert.color);
+
+		output.replaceChildren(
+			...result.picks.map(({ expert, weight, fact }) => {
+				const card = el('article', 'box border-t-[10px]! p-5');
+				card.style.borderTopColor = expert.color;
+				card.append(el('p', 'label', `E${expert.id} ${expert.name} · weight ${weight.toFixed(2)}`));
+				const body = el('p', 'mt-3 text-lg leading-relaxed');
+				if (animate) type(body, fact.text);
+				else body.textContent = fact.text;
+				card.append(body);
+				if (fact.link) {
+					const link = el('a', 'link mt-4 inline-block font-mono text-sm', `${fact.link.label} →`) as HTMLAnchorElement;
+					link.href = fact.link.href;
+					card.append(link);
+				}
+				return card;
+			}),
+		);
+		if (animate) live.textContent = result.picks.map((p) => `${p.expert.name}: ${p.fact.text}`).join(' ');
+	}
+
+	form.addEventListener('submit', (event) => {
+		event.preventDefault();
+		run(input.value.trim() || last);
+	});
+	document.querySelectorAll<HTMLButtonElement>('[data-prompt]').forEach((button) => {
+		button.addEventListener('click', () => {
+			input.value = button.dataset.prompt!;
+			run(input.value);
+		});
+	});
+	temp.addEventListener('input', () => {
+		$('#router-temp-out').textContent = Number(temp.value).toFixed(1);
+		run(last, { count: false, animate: false });
+	});
+	balance.addEventListener('change', () => run(last, { count: false, animate: false }));
+
+	run(last, { count: false, animate: false });
+	live.textContent = '';
+</script>

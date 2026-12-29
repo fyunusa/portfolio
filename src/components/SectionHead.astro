@@ -1,0 +1,15 @@
+---
+interface Props {
+	num: string;
+	title: string;
+	aside?: string;
+}
+
+const { num, title, aside } = Astro.props;
+---
+
+<div class="mb-10 border-t-[6px] border-current pt-3">
+	<p class="label">§ {num}</p>
+	<h2 class="display mt-2 text-[clamp(2.6rem,7vw,5.5rem)]">{title}</h2>
+	{aside && <p class="serif mt-3 max-w-3xl text-2xl leading-snug">{aside}</p>}
+</div>

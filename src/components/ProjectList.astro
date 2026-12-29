@@ -1,0 +1,48 @@
+---
+import { EXPERTS } from '../lib/router';
+import type { Project } from '../data/projects';
+
+interface Props {
+	items: Project[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="border-t-2 border-ink">
+	{items.map((project) => (
+		<li class="row grid gap-x-6 gap-y-2 border-b-2 border-ink px-3 py-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)_11rem] md:items-center" data-kind={project.expert} style={`--c:${EXPERTS[project.expert].color}`}>
+			<div>
+				<p class="label flex items-center gap-2">
+					<i class="h-3 w-3 bg-(--c)" aria-hidden="true"></i>
+					{EXPERTS[project.expert].name} · {project.year} · {project.status}
+				</p>
+				<h3 class="display mt-1 text-3xl">{project.name}</h3>
+			</div>
+			<div>
+				<p>{project.blurb}</p>
+				<p class="mt-2 flex flex-wrap gap-1.5">{project.tags.map((tag) => <span class="chip">{tag}</span>)}</p>
+			</div>
+			<div class="label flex gap-4 md:justify-end">
+				{project.links.map((link) => (
+					<a
+						href={link.href}
+						class="underline decoration-(--c) decoration-[3px] underline-offset-4"
+						aria-label={`${link.label}: ${project.name}`}
+						{...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+					>
+						{link.label} ↗
+					</a>
+				))}
+			</div>
+		</li>
+	))}
+</ul>
+
+<style>
+	.row:hover,
+	.row:focus-within {
+		background: var(--color-ink);
+		color: var(--color-paper);
+	}
+</style>

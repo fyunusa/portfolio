@@ -1,176 +1,109 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { experience } from '../data/experience';
+
+const skills = [
+	['AI research', 'Mixture-of-Experts, sparse upcycling, RAG evaluation, PyTorch, Hugging Face Transformers'],
+	['AI / LLM', 'Claude, OpenAI, Gemini, Cohere, RAG pipelines, Pinecone, ChromaDB, multi-agent workflows'],
+	['Backend', 'Node.js, TypeScript, NestJS, Express, REST, WebSockets, microservices, event-driven, serverless'],
+	['Python', 'FastAPI, Flask, Celery, automation'],
+	['PHP / CMS', 'PHP, Laravel, CodeIgniter, WordPress, WooCommerce'],
+	['Databases', 'PostgreSQL, MySQL, MongoDB, Redis, DynamoDB, Elasticsearch'],
+	['Infrastructure', 'AWS, Azure, Docker, GitHub Actions, Jenkins, CI/CD, Vercel, Netlify'],
+	['Security & testing', 'OWASP Top 10, OAuth2, JWT, PHPUnit, Pytest, Jest'],
+];
 ---
 
-<Layout title="Resume — Umar Yunusa" description="Umar Yunusa's professional resume: Senior Backend Engineer specializing in Node.js, TypeScript, PHP (Laravel), and AI-Augmented Development.">
-	<section class="space-y-10 py-4">
-		<!-- Header with Title & Download Link -->
-		<div class="flex justify-between items-center no-print pb-4 border-b border-border-custom">
-			<h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
-				Resume
-			</h1>
-			<a 
-				href="/Umar_Yunusa_Resume_2026_v2.pdf" 
-				download="Umar_Yunusa_Resume_2026_v2.pdf"
-				class="px-4 py-2 text-xs font-semibold bg-accent-custom hover:bg-teal-600 active:bg-teal-700 text-white rounded shadow-sm hover:shadow transition-all cursor-pointer flex items-center gap-1.5"
-			>
-				<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="inline"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-				Download PDF
-			</a>
+<Layout title="CV — Umar Farouk Yunusa" description="CV of Umar Farouk Yunusa: senior AI researcher and developer with 7+ years of backend and AI engineering.">
+	<div class="wrap max-w-5xl! pt-10">
+		<div class="no-print mb-8 flex flex-wrap justify-end gap-4">
+			<button type="button" class="btn" id="print">Print this page</button>
+			<a href="/Umar_Yunusa_Resume_2026_v2.pdf" download class="btn btn-solid">Download PDF ↓</a>
 		</div>
 
-		<!-- Resume Container -->
-		<div class="space-y-10 print:space-y-8">
-			<!-- Header Details -->
-			<div class="space-y-3">
-				<div class="flex flex-col sm:flex-row justify-between sm:items-baseline gap-2">
-					<h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Umar Yunusa</h2>
-					<span class="text-sm text-muted-custom font-medium print:text-black">Remote-Global (EU / NA Timezones)</span>
-				</div>
-				<p class="text-base font-semibold text-accent-custom print:text-black uppercase tracking-wider text-xs">
-					Senior Backend Engineer &bull; Node.js / TypeScript / PHP (Laravel) &bull; AI-Augmented Development
+		<article class="box space-y-10 p-6 sm:p-10">
+			<header class="border-b-[6px] border-ink pb-6">
+				<h1 class="display text-5xl sm:text-7xl">Umar Farouk Yunusa</h1>
+				<p class="mt-3 text-xl font-semibold">Senior AI Researcher &amp; Developer · Backend Engineer</p>
+				<p class="mt-2 flex flex-wrap gap-x-4 font-mono text-sm">
+					<a href="mailto:fyunusa.tech@gmail.com">fyunusa.tech@gmail.com</a>
+					<span>+234-8166072089</span>
+					<a href="https://github.com/fyunusa">github.com/fyunusa</a>
+					<a href="https://linkedin.com/in/umar-yunusa-1463a418b">LinkedIn</a>
+					<a href="https://stackoverflow.com/users/12424696">Stack Overflow</a>
+					<a href="https://orcid.org/0009-0006-8148-6330">ORCID</a>
 				</p>
-				<div class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted-custom font-medium print:text-black">
-					<a href="mailto:fyunusa.tech@gmail.com" class="hover:text-fg-custom">fyunusa.tech@gmail.com</a>
-					<span>&middot;</span>
-					<span class="font-normal text-muted-custom">+234-8166072089</span>
-					<span>&middot;</span>
-					<a href="https://linkedin.com/in/umar-yunusa-1463a418b" target="_blank" rel="noopener noreferrer" class="hover:text-fg-custom">LinkedIn</a>
-					<span>&middot;</span>
-					<a href="https://github.com/fyunusa" target="_blank" rel="noopener noreferrer" class="hover:text-fg-custom">GitHub</a>
-					<span>&middot;</span>
-					<a href="https://x.com/techguyumar" target="_blank" rel="noopener noreferrer" class="hover:text-fg-custom">X / Twitter</a>
-					<span>&middot;</span>
-					<a href="https://stackoverflow.com/users/story" target="_blank" rel="noopener noreferrer" class="hover:text-fg-custom">StackOverflow</a>
-				</div>
-			</div>
+			</header>
 
-			<!-- Summary -->
-			<div class="space-y-2 border-t border-border-custom pt-6 print:pt-4">
-				<h3 class="text-sm font-semibold uppercase tracking-wider text-muted-custom print:text-black">Professional Summary</h3>
-				<p class="text-sm leading-relaxed opacity-95">
-					Senior Backend Engineer with 7 years of experience building high-performance, secure systems across fintech, e-commerce, and enterprise platforms. Deep expertise in Node.js/TypeScript and PHP (Laravel/CodeIgniter), with a proven track record executing PHP &rarr; Node.js migrations and designing modular, event-driven microservices. Active open-source contributor to urllib3, Wagtail, and other projects; builder of publicly shipped tools including an AI-powered desktop file manager, a TypeScript code generation CLI, and a multilingual AI chatbot for African native languages. Active practitioner of AI-augmented development—integrating Claude Code, OpenAI, Google Gemini, and Cohere APIs into daily workflows including RAG pipelines and LLM-powered document parsing. Experienced leading distributed remote teams across South Korea, Canada, and Nigeria in async environments aligned with EU/NA timezones.
+			<section>
+				<h2 class="label mb-3">Summary</h2>
+				<p>
+					Senior engineer with 7+ years building and leading production systems across fintech, AI, e-commerce, media and
+					enterprise platforms. Now doing independent AI research on Mixture-of-Experts and RAG reliability, backed by deep
+					backend experience: event-driven microservices, PostgreSQL performance work and production RAG pipelines. Has led
+					distributed async teams across South Korea, Canada and Nigeria.
 				</p>
-			</div>
+			</section>
 
-			<!-- Experience -->
-			<div class="space-y-6 border-t border-border-custom pt-6 print:pt-4">
-				<h3 class="text-sm font-semibold uppercase tracking-wider text-muted-custom print:text-black mb-2">Professional Experience</h3>
-				
-				<!-- Role 1 -->
-				<div class="space-y-2">
-					<div class="flex flex-col sm:flex-row justify-between gap-1">
-						<h4 class="text-base font-bold">
-							Lead Backend Engineer <span class="text-sm font-normal text-muted-custom print:text-black">&mdash; MUST Company</span>
-						</h4>
-						<span class="text-xs text-muted-custom print:text-black font-semibold">Mar 2024 &ndash; Present | Remote (South Korea)</span>
-					</div>
-					<p class="text-xs font-semibold text-accent-custom print:text-black">Fintech Platform &bull; Lead & Full-Stack Development</p>
-					<ul class="list-disc list-inside text-sm space-y-1.5 pl-2 opacity-95">
-						<li>Joined initially as a Laravel developer building full-stack applications; within 1 year, transitioned to leading a backend engineering team.</li>
-						<li>Architected and led Node.js/TypeScript microservices-based core backend systems with NestJS, handling large transaction volumes.</li>
-						<li>Designed event-driven architectures using RabbitMQ for async data processing and message queuing.</li>
-						<li>Maintained and delivered full-stack projects including corporate WordPress sites and integration hubs.</li>
-						<li>Optimized complex PostgreSQL queries and indexing strategies, reducing response times from 3s &rarr; 150ms.</li>
-						<li>Integrated AI/LLM tooling (Claude Code, Gemini) into development workflows for refactoring, docs, and test generation.</li>
-						<li>Mentored 5 backend engineers on microservices design patterns and architectural best practices, contributing to 40% growth in system reliability.</li>
-					</ul>
+			<section>
+				<h2 class="label mb-4">Experience</h2>
+				<div class="space-y-7">
+					{experience.map((role) => (
+						<div class="break-inside-avoid">
+							<div class="flex flex-wrap items-baseline justify-between gap-x-4">
+								<h3 class="text-lg font-semibold">{role.title} <span class="font-normal">— {role.company}</span></h3>
+								<p class="font-mono text-sm">{role.period}</p>
+							</div>
+							<p class="label text-soft">{role.place}</p>
+							<ul class="mt-2 list-[square] space-y-1 pl-5">
+								{role.points.map((point) => <li>{point}</li>)}
+							</ul>
+						</div>
+					))}
 				</div>
+			</section>
 
-				<!-- Role 2 -->
-				<div class="space-y-2 pt-2">
-					<div class="flex flex-col sm:flex-row justify-between gap-1">
-						<h4 class="text-base font-bold">
-							Backend Developer <span class="text-sm font-normal text-muted-custom print:text-black">&mdash; Manaknight Digital</span>
-						</h4>
-						<span class="text-xs text-muted-custom print:text-black font-semibold">Jan 2023 &ndash; Apr 2024 | Remote (Canada)</span>
-					</div>
-					<p class="text-xs font-semibold text-accent-custom print:text-black">Software Engineering & AI/Data Science Teams</p>
-					<ul class="list-disc list-inside text-sm space-y-1.5 pl-2 opacity-95">
-						<li>Started in software engineering building full-stack web applications, custom CodeIgniter backend services, and WordPress sites.</li>
-						<li>Transitioned to the AI & Data Science team to engineer production AI pipelines integrating OpenAI, Anthropic Claude, Google Gemini, and Cohere APIs.</li>
-						<li>Built scalable RAG systems with Pinecone and ChromaDB for intelligent, LLM-powered document parsing.</li>
-						<li>Developed high-throughput APIs using Python (FastAPI) and Node.js with Celery + Redis background processing.</li>
-						<li>Designed multi-tenant architectures supporting multiple clients on a single codebase with average latency &lt;100ms.</li>
-					</ul>
-				</div>
-
-				<!-- Role 3 -->
-				<div class="space-y-2 pt-2">
-					<div class="flex flex-col sm:flex-row justify-between gap-1">
-						<h4 class="text-base font-bold">
-							Technical Lead <span class="text-sm font-normal text-muted-custom print:text-black">&mdash; Edawhtech</span>
-						</h4>
-						<span class="text-xs text-muted-custom print:text-black font-semibold">Oct 2019 &ndash; Dec 2022 | Oyo State, Nigeria</span>
-					</div>
-					<p class="text-xs font-semibold text-accent-custom print:text-black">Fullstack Software Engineering & Leadership</p>
-					<ul class="list-disc list-inside text-sm space-y-1.5 pl-2 opacity-95">
-						<li>Led full-stack applications across web (frontend and backend) and mobile platforms.</li>
-						<li>Architected PHP (Laravel) media platform backend and Nigeria's national COVID travel portal.</li>
-						<li>Developed and optimized custom corporate WordPress installations (building on WordPress experience since Edawhtech).</li>
-						<li>Implemented custom Python automation scripting, web scrapers, and initial AI integrations.</li>
-						<li>Delivered MVPs for client startups from concept to production in 3&ndash;6 months, reducing bugs by 40% through code review.</li>
-					</ul>
-				</div>
-
-				<!-- Role 4 -->
-				<div class="space-y-2 pt-2">
-					<div class="flex flex-col sm:flex-row justify-between gap-1">
-						<h4 class="text-base font-bold">
-							Web Developer <span class="text-sm font-normal text-muted-custom print:text-black">&mdash; GEM Center</span>
-						</h4>
-						<span class="text-xs text-muted-custom print:text-black font-semibold">Pre-2019 | Oyo State, Nigeria</span>
-					</div>
-					<p class="text-xs font-semibold text-accent-custom print:text-black">WordPress & Backend Development</p>
-					<ul class="list-disc list-inside text-sm space-y-1.5 pl-2 opacity-95">
-						<li>Worked as a dedicated full-stack WordPress developer, building custom themes and plugins.</li>
-						<li>Developed RESTful APIs and authentication/authorization systems using PHP (Laravel) for internal management platforms.</li>
-						<li>Implemented bulk data export/import pipelines and role-based access control (RBAC).</li>
-					</ul>
-				</div>
-			</div>
-
-			<!-- Skills -->
-			<div class="space-y-3 border-t border-border-custom pt-6 print:pt-4">
-				<h3 class="text-sm font-semibold uppercase tracking-wider text-muted-custom print:text-black mb-2">Core Technical Skills</h3>
-				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-					<div>
-						<p><strong class="font-semibold text-fg-custom">Primary Stack:</strong> Node.js, TypeScript, NestJS, Express.js &mdash; RESTful APIs, WebSockets, Microservices, Event-driven, Serverless</p>
-						<p class="mt-1.5"><strong class="font-semibold text-fg-custom">Legacy / Migration:</strong> PHP, Laravel, CodeIgniter &mdash; full codebase audit, refactoring, and migrations</p>
-						<p class="mt-1.5"><strong class="font-semibold text-fg-custom">AI / LLM:</strong> Claude Code, OpenAI API, Google Gemini, Cohere &mdash; RAG systems, Pinecone, ChromaDB, LLM-assisted coding</p>
-					</div>
-					<div>
-						<p><strong class="font-semibold text-fg-custom">Databases:</strong> PostgreSQL, MySQL, MongoDB, Redis, DynamoDB, Elasticsearch &mdash; query optimization, indexing</p>
-						<p class="mt-1.5"><strong class="font-semibold text-fg-custom">Infrastructure:</strong> Docker, GitHub Actions, AWS, Azure, Jenkins, CI/CD, Vercel</p>
-						<p class="mt-1.5"><strong class="font-semibold text-fg-custom">Testing & Security:</strong> PHPUnit, Pytest, Jest; OWASP Top 10, OAuth2, JWT</p>
-					</div>
-				</div>
-			</div>
-
-			<!-- Open Source Projects -->
-			<div class="space-y-3 border-t border-border-custom pt-6 print:pt-4">
-				<h3 class="text-sm font-semibold uppercase tracking-wider text-muted-custom print:text-black">Open Source Contributions & Projects</h3>
-				<ul class="list-disc list-inside text-sm space-y-1.5 pl-2 opacity-95">
-					<li><strong>urllib3:</strong> Contributed to the widely-used Python HTTP client library (100M+ weekly downloads).</li>
-					<li><strong>Wagtail:</strong> Contributed bug fixes to the leading open-source Django CMS powering production sites.</li>
-					<li><strong>PromptGuard (Creator):</strong> Python framework for LLM reliability with automatic retries and fallback chains.</li>
-					<li><strong>PromptLint (Creator):</strong> CLI tool that analyzes prompts across clarity, cost, and security.</li>
-					<li><strong>LLMesh (Creator):</strong> PHP AI SDK designed to work seamlessly anywhere, including Laravel.</li>
-					<li><strong>Aura CSS (Creator):</strong> Semantic attribute-based CSS library with over 1,000+ weekly downloads on npm.</li>
+			<section class="break-inside-avoid">
+				<h2 class="label mb-3">Research</h2>
+				<ul class="list-[square] space-y-1 pl-5">
+					<li>
+						<a class="link" href="/research#moe">Reproducing Sparse Upcycling on Consumer CPU Hardware: A Practical Case Study and Failure Analysis</a>
+						(preprint, 2026).
+					</li>
+					<li><a class="link" href="/research#rag">Retrieval-generation misalignment in RAG over academic text</a> (in progress).</li>
 				</ul>
-			</div>
+			</section>
 
-			<!-- Education -->
-			<div class="space-y-3 border-t border-border-custom pt-6 print:pt-4">
-				<h3 class="text-sm font-semibold uppercase tracking-wider text-muted-custom print:text-black">Education</h3>
-				<div class="flex flex-col sm:flex-row justify-between text-sm gap-1">
-					<div>
-						<strong class="font-bold text-fg-custom">B.Sc. Computer Science</strong>
-						<p class="text-xs text-muted-custom print:text-black">University of Ibadan, Oyo State, Nigeria</p>
-					</div>
-					<span class="text-xs text-muted-custom print:text-black font-semibold sm:text-right">Graduated Dec 2020</span>
-				</div>
-			</div>
-		</div>
-	</section>
+			<section>
+				<h2 class="label mb-3">Skills</h2>
+				<dl>
+					{skills.map(([name, list]) => (
+						<div class="grid gap-x-4 border-t border-ink/30 py-1.5 sm:grid-cols-[11rem_1fr]">
+							<dt class="font-semibold">{name}</dt>
+							<dd>{list}</dd>
+						</div>
+					))}
+				</dl>
+			</section>
+
+			<section class="break-inside-avoid">
+				<h2 class="label mb-3">Open source</h2>
+				<ul class="list-[square] space-y-1 pl-5">
+					<li>Contributor to <strong>urllib3</strong> and <strong>Wagtail</strong>.</li>
+					<li>Creator of <strong>LLMesh</strong>, a PHP AI SDK, plus PromptGuard, PromptLint, OmniFile, OSBTS, Aura CSS and Wazobia Agent.</li>
+					<li>Founder of <strong>Real Dev</strong>, a developer knowledge platform and talk show.</li>
+				</ul>
+			</section>
+
+			<section class="break-inside-avoid">
+				<h2 class="label mb-3">Education &amp; languages</h2>
+				<p><strong>B.Sc. Computer Science</strong>, University of Ibadan, Nigeria — December 2020.</p>
+				<p>English (fluent), Hausa (native).</p>
+			</section>
+		</article>
+	</div>
 </Layout>
+
+<script>
+	document.getElementById('print')?.addEventListener('click', () => window.print());
+</script>

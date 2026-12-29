@@ -8,102 +8,130 @@ interface Props {
 }
 
 const {
-	title = "Umar Yunusa — Senior Backend Engineer",
-	description = "Senior Backend Engineer with 7+ years of experience specializing in Node.js, TypeScript, PHP (Laravel), and AI-Augmented Development.",
-	image = "/og-image.png"
+	title = 'Umar Farouk Yunusa — Senior AI Researcher & Developer',
+	description = 'Senior AI researcher and developer, backend enthusiast. Mixture-of-Experts and RAG research, fintech-grade backend systems, open-source tooling.',
+	image = '/og-image.png',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://fyunusa.github.io');
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const nav = [
+	{ href: '/', label: 'Router' },
+	{ href: '/research', label: 'Research' },
+	{ href: '/projects', label: 'Registry' },
+	{ href: '/resume', label: 'CV' },
+	{ href: '/blog', label: 'Log' },
+	{ href: '/about', label: 'Model card' },
+];
+
+const socials = [
+	{ href: 'https://github.com/fyunusa', label: 'GitHub' },
+	{ href: 'https://linkedin.com/in/umar-yunusa-1463a418b', label: 'LinkedIn' },
+	{ href: 'https://x.com/techguyumar', label: 'X' },
+	{ href: 'https://orcid.org/0009-0006-8148-6330', label: 'ORCID' },
+	{ href: 'https://www.youtube.com/@real_dev_hq', label: 'Real Dev' },
+	{ href: '/rss.xml', label: 'RSS' },
+];
 ---
 
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<!-- Global Metadata -->
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-
-		<!-- Canonical URL -->
+		<meta name="theme-color" content="#ece6d6" />
 		<link rel="canonical" href={canonicalURL} />
 
-		<!-- Primary Meta Tags -->
 		<title>{title}</title>
-		<meta name="title" content={title} />
 		<meta name="description" content={description} />
 
-		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content={Astro.url} />
+		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:image" content={new URL(image, Astro.url)} />
+		<meta property="og:image" content={new URL(image, canonicalURL)} />
 
-		<!-- Twitter -->
-		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:url" content={Astro.url} />
-		<meta property="twitter:title" content={title} />
-		<meta property="twitter:description" content={description} />
-		<meta property="twitter:image" content={new URL(image, Astro.url)} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={new URL(image, canonicalURL)} />
 
-		<!-- RSS Auto-Discovery -->
 		<link rel="alternate" type="application/rss+xml" title="RSS Feed for Umar Yunusa" href="/rss.xml" />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+		/>
 	</head>
-	<body class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 py-12 flex flex-col min-h-screen bg-bg-custom text-fg-custom selection:bg-teal-500/25 selection:text-teal-900">
-		<!-- Header / Navigation -->
-		<header class="mb-16 no-print">
-			<nav class="flex flex-col sm:flex-row justify-between items-center gap-4">
-				<a href="/" class="text-2xl font-extrabold tracking-tight hover:text-accent-custom transition-all duration-300">
-					Umar Yunusa
+	<body class="flex min-h-screen flex-col">
+		<a href="#main" class="btn sr-only focus:not-sr-only focus:absolute focus:z-50">Skip to content</a>
+
+		<header class="no-print border-b-2 border-ink bg-card">
+			<div class="label flex justify-between gap-4 bg-ink px-4 py-1.5 text-paper">
+				<span><span class="text-acid">●</span> Nigeria · Remote · EU/NA overlap</span>
+				<span class="hidden sm:inline">Local time <span id="clock">--:--</span> WAT</span>
+			</div>
+			<nav class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3" aria-label="Main">
+				<a href="/" class="flex items-center gap-2.5" aria-label="Umar Farouk Yunusa, home">
+					<span class="grid h-8 w-8 grid-cols-2 border-2 border-ink" aria-hidden="true">
+						<i class="bg-blue"></i><i class="bg-orange"></i><i class="bg-green"></i><i class="bg-pink"></i>
+					</span>
+					<span class="display text-2xl">Umar.Y</span>
 				</a>
-				<div class="flex space-x-6 text-sm font-semibold">
-					<a href="/" class="hover:text-accent-custom transition-colors duration-200">Home</a>
-					<a href="/blog" class="hover:text-accent-custom transition-colors duration-200">Blog</a>
-					<a href="/projects" class="hover:text-accent-custom transition-colors duration-200">Projects</a>
-					<a href="/resume" class="hover:text-accent-custom transition-colors duration-200">Resume</a>
-					<a href="/about" class="hover:text-accent-custom transition-colors duration-200">About</a>
-				</div>
+				<ul class="label flex flex-wrap gap-1">
+					{nav.map((item) => {
+						const active = item.href === '/' ? path === '/' : path.startsWith(item.href);
+						return (
+							<li>
+								<a
+									href={item.href}
+									aria-current={active ? 'page' : undefined}
+									class:list={['block border-2 px-2.5 py-1', active ? 'border-ink bg-ink text-paper' : 'border-transparent hover:border-ink']}
+								>
+									{item.label}
+								</a>
+							</li>
+						);
+					})}
+				</ul>
 			</nav>
 		</header>
 
-		<!-- Main Content -->
-		<main class="flex-grow print-container">
+		<main id="main" class="flex-grow">
 			<slot />
 		</main>
 
-		<!-- Footer -->
-		<footer class="mt-24 pt-8 border-t border-border-custom text-xs text-muted-custom flex flex-col sm:flex-row justify-between items-center gap-4 no-print">
-			<div>
-				&copy; 2025 Umar Yunusa. All rights reserved.
-			</div>
-			<div class="flex items-center space-x-4">
-				<a href="https://github.com/fyunusa" target="_blank" rel="noopener noreferrer" class="hover:text-fg-custom transition-colors duration-200 flex items-center gap-1">
-					<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-					GitHub
+		<footer class="no-print mt-24 bg-ink text-paper">
+			<div class="wrap py-16">
+				<p class="label text-acid">End of sequence &lt;eos&gt;</p>
+				<a href="mailto:fyunusa.tech@gmail.com" class="display mt-3 block text-[clamp(3.5rem,13vw,11rem)] hover:text-orange">
+					Let's talk ↗
 				</a>
-				<span>&middot;</span>
-				<a href="https://linkedin.com/in/umar-yunusa-1463a418b" target="_blank" rel="noopener noreferrer" class="hover:text-fg-custom transition-colors duration-200 flex items-center gap-1">
-					<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-					LinkedIn
-				</a>
-				<span>&middot;</span>
-				<a href="https://x.com/techguyumar" target="_blank" rel="noopener noreferrer" class="hover:text-fg-custom transition-colors duration-200 flex items-center gap-1">
-					<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
-					X
-				</a>
-				<span>&middot;</span>
-				<a href="https://www.youtube.com/@real_dev_hq" target="_blank" rel="noopener noreferrer" class="hover:text-fg-custom transition-colors duration-200 flex items-center gap-1">
-					<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
-					Real Dev
-				</a>
-				<span>&middot;</span>
-				<a href="/rss.xml" class="hover:text-accent-custom transition-colors duration-200 font-medium flex items-center gap-1">
-					<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="inline"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
-					RSS
-				</a>
+				<p class="serif mt-2 text-2xl">Research collaborations, hard backend problems, or a good argument about indexes.</p>
+				<ul class="label mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t-2 border-paper/30 pt-6">
+					{socials.map((s) => (
+						<li>
+							<a href={s.href} class="hover:text-acid" {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{s.label}</a>
+						</li>
+					))}
+				</ul>
+				<p class="label mt-6 opacity-60">© {new Date().getFullYear()} Umar Farouk Yunusa · No tracking · Hand-routed in Nigeria</p>
 			</div>
 		</footer>
+
+		<script>
+			const clock = document.getElementById('clock');
+			const tick = () => {
+				if (clock) clock.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit' });
+			};
+			tick();
+			setInterval(tick, 15000);
+		</script>
 	</body>
 </html>

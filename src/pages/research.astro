@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import LossQuiz from '../components/LossQuiz.astro';
+
+const PAPER = 'https://github.com/fyunusa/moe-train/blob/main/paper/sparse-upcycling-case-study.pdf';
+const RESEARCHGATE = 'https://www.researchgate.net/publication/414171381_Reproducing_Sparse_Upcycling_on_Consumer_CPU_Hardware_A_Practical_Case_Study_and_Failure_Analysis';
+
+const routing = [
+	{ title: 'Before balancing · layer 0 only', values: [19.6, 41.3, 34.8, 4.3] },
+	{ title: 'With balancing · all 24 layers', values: [22.1, 26.4, 26.7, 24.8] },
+];
+
+const hypotheses = [
+	'Generation-side failures will outnumber retrieval failures on academic text.',
+	'Standard IR metrics will correlate only weakly with answer faithfulness.',
+	'Post-retrieval fixes will beat changing the retrieval strategy.',
+];
+---
+
+<Layout title="Research — Umar Farouk Yunusa" description="Research by Umar Yunusa: sparse upcycling into Mixture-of-Experts on CPU hardware, and retrieval-generation misalignment in RAG over academic text.">
+	<div class="wrap pt-12">
+		<h1 class="display text-[clamp(4rem,15vw,12rem)]">Research</h1>
+		<p class="serif max-w-3xl text-3xl leading-snug">Independent work, done on the hardware I actually have, reported with the parts that went wrong.</p>
+		<p class="label mt-5">
+			Umar Yunusa · Bitwize Digital Limited ·
+			<a class="link" href="https://orcid.org/0009-0006-8148-6330" target="_blank" rel="noopener noreferrer">ORCID 0009-0006-8148-6330</a>
+		</p>
+	</div>
+
+	<section id="moe" class="wrap pt-20">
+		<SectionHead num="01 · preprint · 2026" title="Sparse upcycling on a CPU" aside="Reproducing Sparse Upcycling on Consumer CPU Hardware: A Practical Case Study and Failure Analysis." />
+
+		<div class="mb-10 grid gap-8 lg:grid-cols-[1.5fr_1fr]">
+			<p class="text-lg">
+				I cloned every feed-forward layer of Qwen2.5-0.5B into 4 experts, added a learned router with top-2 routing, and kept
+				training on a CPU-only machine with 64GB of RAM. Parameters went from 494M to 1.435B. The method is established
+				(Komatsuzaki et al., 2022); what I contribute is an honest account of applying it under tight constraints, including a
+				silent failure and its fix.
+			</p>
+			<div class="flex flex-wrap content-start gap-4">
+				<a class="btn btn-solid" href={PAPER} target="_blank" rel="noopener noreferrer">Read the paper ↗</a>
+				<a class="btn" href="https://github.com/fyunusa/moe-train" target="_blank" rel="noopener noreferrer">Code ↗</a>
+				<a class="btn" href={RESEARCHGATE} target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
+			</div>
+		</div>
+
+		<h2 class="display mb-4 text-3xl">Fig. 1 · Which run is broken?</h2>
+		<LossQuiz />
+
+		<h2 class="display mt-16 mb-4 text-3xl">Fig. 2 · Who gets the tokens?</h2>
+		<div class="grid gap-6 md:grid-cols-2">
+			{routing.map((panel) => (
+				<figure class="box p-5">
+					<figcaption class="label">{panel.title}</figcaption>
+					<div class="mt-4 flex h-48 items-end gap-3">
+						{panel.values.map((value, i) => (
+							<div class="flex h-full flex-1 flex-col justify-end text-center">
+								<span class="label">{value}%</span>
+								<div class="border-2 border-ink bg-blue" style={`height:${value * 2}%`}></div>
+								<span class="label mt-1">E{i}</span>
+							</div>
+						))}
+					</div>
+				</figure>
+			))}
+		</div>
+		<p class="redpen mt-5 max-w-3xl">
+			Careful: these two panels measure different scopes. And the tidy average hides collapse inside single layers, where some experts got
+			zero tokens.
+		</p>
+
+		<div class="mt-10 border-2 border-dashed border-ink p-5">
+			<h3 class="label">Limitations, up front</h3>
+			<ul class="mt-2 list-[square] pl-5">
+				<li>0.5B base model and 100–200 training steps.</li>
+				<li>Single runs, one dataset (WikiText-2), no statistical testing.</li>
+				<li>No standard downstream benchmarks, and only the upcycled model got extra training on the evaluation domain.</li>
+			</ul>
+		</div>
+	</section>
+
+	<section id="rag" class="wrap pt-24">
+		<SectionHead num="02 · in progress" title="Does RAG say what it read?" aside="Retrieval-generation misalignment in institutional and academic text, and whether it can be measured and reduced reproducibly." />
+
+		<div class="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
+			<div>
+				<p class="text-lg">
+					A retriever can find the right passage while the model still gets it wrong. I am building a harness that scores both
+					stages across five pipeline variants (no-RAG, dense, BM25, hybrid and evidence-filtered) on QASPER papers and spoken
+					academic transcripts. Early numbers are in the repo; I am not quoting them until they survive scrutiny.
+				</p>
+				<p class="mt-6">
+					<a class="btn btn-solid" href="https://github.com/fyunusa/rag-misalignment-academic-text" target="_blank" rel="noopener noreferrer">Follow the repo ↗</a>
+				</p>
+			</div>
+			<ol class="space-y-4">
+				{hypotheses.map((text, i) => (
+					<li class="box flex gap-4 p-4">
+						<span class="display text-4xl text-orange">H{i + 1}</span>
+						<p>{text} <span class="chip ml-1">hypothesis</span></p>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>
+</Layout>

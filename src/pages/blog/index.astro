@@ -8,59 +8,31 @@ const posts = (await getCollection('blog'))
 	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
-<Layout title="Blog — Umar Farouk Yunusa" description="Technical articles on backend engineering, PHP, AI systems, architecture, and developer tools.">
-	<section class="space-y-8 py-4">
-		<div>
-			<h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl mb-4">
-				Blog
-			</h1>
-			<p class="text-muted-custom max-w-[600px] text-sm">
-				Writing about building scalable backend systems, AI workflows, developer productivity, and open-source tooling.
-			</p>
-		</div>
+<Layout title="Log — Umar Farouk Yunusa" description="Technical articles on AI systems, backend engineering, PHP, architecture and developer tools.">
+	<section class="wrap pt-12">
+		<h1 class="display text-[clamp(4rem,15vw,12rem)]">Log</h1>
+		<p class="serif max-w-3xl text-3xl leading-snug">Notes on AI systems, backends and open-source tooling.</p>
 
-		<div class="pt-6 border-t border-border-custom">
-			{posts.length === 0 ? (
-				<p class="text-muted-custom py-4 text-sm">No blog posts found.</p>
-			) : (
-				<ul class="space-y-10">
-					{posts.map((post) => (
-						<li class="group">
-							<article class="space-y-2">
-								<div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-									<h2 class="text-lg font-bold">
-										<a href={`/blog/${post.id}`} class="hover:text-accent-custom transition-colors">
-											{post.data.title}
-										</a>
-									</h2>
-									<span class="text-xs text-muted-custom font-medium whitespace-nowrap">
-										<FormattedDate date={post.data.date} />
-									</span>
-								</div>
-								
-								<p class="text-sm text-muted-custom leading-relaxed line-clamp-2">
-									{post.data.description}
-								</p>
-
-								{post.data.tags && post.data.tags.length > 0 && (
-									<div class="flex flex-wrap gap-2 pt-1">
-										{post.data.tags.map((tag) => (
-											<span class="text-[10px] font-semibold bg-border-custom/30 text-accent-custom px-2 py-0.5 rounded border border-border-custom">
-												#{tag}
-											</span>
-										))}
-										{post.data.draft && (
-											<span class="text-[10px] font-semibold bg-amber-500/10 text-amber-500 px-2 py-0.5 rounded border border-amber-500/20">
-												Draft
-											</span>
-										)}
-									</div>
-								)}
-							</article>
-						</li>
-					))}
-				</ul>
-			)}
-		</div>
+		{posts.length === 0 ? (
+			<p class="mt-10">No posts yet.</p>
+		) : (
+			<ul class="mt-10 border-t-2 border-ink">
+				{posts.map((post) => (
+					<li class="border-b-2 border-ink">
+						<a href={`/blog/${post.id}`} class="group grid gap-2 px-3 py-6 hover:bg-ink hover:text-paper md:grid-cols-[10rem_1fr]">
+							<span class="label pt-2"><FormattedDate date={post.data.date} /></span>
+							<span>
+								<span class="display block text-3xl sm:text-4xl">{post.data.title}</span>
+								<span class="mt-2 block">{post.data.description}</span>
+								<span class="mt-3 flex flex-wrap gap-1.5">
+									{post.data.tags.map((tag) => <span class="chip">{tag}</span>)}
+									{post.data.draft && <span class="chip bg-acid text-ink">Draft</span>}
+								</span>
+							</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		)}
 	</section>
 </Layout>

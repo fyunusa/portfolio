@@ -1,67 +1,79 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const sections = [
+	{
+		title: 'Model details',
+		items: [
+			'Umar Farouk Yunusa. Senior AI researcher and developer, backend enthusiast.',
+			'Currently doing independent research at Bitwize Digital Limited.',
+			'Based in Nigeria, works remotely with EU and North American overlap.',
+		],
+	},
+	{
+		title: 'Training data',
+		items: [
+			'B.Sc. Computer Science, University of Ibadan (2020).',
+			'WordPress and Laravel work from 2019, then full-stack and technical lead in Ibadan.',
+			'Production RAG for fintech documents at Manaknight Digital (Canada).',
+			'Backend lead on a fintech platform at MUST Company (South Korea).',
+		],
+	},
+	{
+		title: 'Intended use',
+		items: [
+			'Research on model efficiency, RAG reliability and evaluation.',
+			'Backend architecture, migrations and performance work.',
+			'Turning AI prototypes into systems that survive production.',
+			'Mentoring engineers (15+ so far).',
+		],
+	},
+	{
+		title: 'Known limitations',
+		items: [
+			'Will ask to see your indexes before discussing your rewrite.',
+			'Does not trust a loss curve, or a demo.',
+			'May build the tool instead of installing the one that exists.',
+			'No GPU cluster. Has a CPU and patience.',
+		],
+	},
+];
+
+const bibtex = `@misc{yunusa2026sparseupcycling,
+  author = {Yunusa, Umar},
+  title  = {Reproducing Sparse Upcycling on Consumer CPU Hardware:
+            A Practical Case Study and Failure Analysis},
+  year   = {2026},
+  note   = {Preprint}
+}`;
 ---
 
-<Layout title="About — Umar Yunusa" description="Learn more about Umar Yunusa: Senior Backend Engineer, open source creator, AI engineer, and founder of Real Dev.">
-	<section class="space-y-8 py-4">
-		<div>
-			<h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl mb-6">
-				About Me
-			</h1>
+<Layout title="Model card — Umar Farouk Yunusa" description="Who Umar Farouk Yunusa is, written as a model card: background, intended use and known limitations.">
+	<section class="wrap pt-12">
+		<h1 class="display text-[clamp(4rem,15vw,12rem)]">Model card</h1>
+		<p class="serif max-w-3xl text-3xl leading-snug">
+			I got into programming by building things before I fully understood what I was building. Now I spend a lot of time on the
+			“understand” part.
+		</p>
+
+		<div class="mt-12 grid gap-8 md:grid-cols-2">
+			{sections.map((section, i) => (
+				<section class="box p-6">
+					<h2 class="display text-3xl"><span class="text-orange">{i + 1}.</span> {section.title}</h2>
+					<ul class="mt-4 list-[square] space-y-2 pl-5">
+						{section.items.map((item) => <li>{item}</li>)}
+					</ul>
+				</section>
+			))}
 		</div>
 
-		<!-- Biography Section -->
-		<div class="prose">
-			<blockquote class="my-6 border-l-4 border-accent-custom pl-4 italic text-muted-custom">
-				I got into programming by building things before I fully understood what I was building. Over 7+ years I've shipped fintech systems handling 500K+ daily transactions, built AI-integrated platforms before it was fashionable, and spent nights launching open-source tools just to scratch my own itch. I write mostly about backend systems, AI engineering, and the craft of building software that lasts.
-			</blockquote>
+		<h2 class="display mt-14 mb-4 text-3xl">Citation</h2>
+		<pre class="box overflow-x-auto bg-ink! p-5 font-mono text-sm text-paper"><code>{bibtex}</code></pre>
 
-			<p>
-				I am a software engineer with 7+ years of experience specialized in constructing robust backend systems, scaling microservices, and orchestrating production AI workflows. I design high-throughput systems, contribute to open-source developer tooling, and write about the engineering of reliable software.
-			</p>
-			
-			<p>
-				My career spans working with international companies in South Korea, Canada, and Nigeria. I have worked across a wide spectrum of systems—from full-stack web applications and custom WordPress architectures to highly distributed, event-driven Node.js/TypeScript microservices and Python AI/RAG pipelines.
-			</p>
-		</div>
-
-		<!-- Facts Section -->
-		<div class="pt-6 border-t border-border-custom">
-			<h2 class="text-xl font-bold mb-4">Quick Facts</h2>
-			<ul class="space-y-3 text-sm">
-				<li class="flex items-start gap-2">
-					<span class="text-accent-custom select-none">&rarr;</span>
-					<span><strong>7+ years</strong> of professional engineering experience across Nigeria, South Korea (MUST Company), and Canada (Manaknight Digital).</span>
-				</li>
-				<li class="flex items-start gap-2">
-					<span class="text-accent-custom select-none">&rarr;</span>
-					<span><strong>Lead Backend Engineer at MUST Company</strong> — overseeing migration from PHP to NestJS/TypeScript microservices and event-driven architectures.</span>
-				</li>
-				<li class="flex items-start gap-2">
-					<span class="text-accent-custom select-none">&rarr;</span>
-					<span>Built production <strong>AI & RAG systems</strong> integrating Claude, OpenAI, and Gemini with vector databases (Pinecone, ChromaDB) for intelligent document intelligence.</span>
-				</li>
-				<li class="flex items-start gap-2">
-					<span class="text-accent-custom select-none">&rarr;</span>
-					<span>Founder of <a href="https://www.youtube.com/@real_dev_hq" target="_blank" rel="noopener noreferrer" class="text-accent-custom hover:underline font-semibold">Real Dev</a> — a developer talk show launched in <strong>2026</strong>.</span>
-				</li>
-				<li class="flex items-start gap-2">
-					<span class="text-accent-custom select-none">&rarr;</span>
-					<span>Currently building <strong class="text-fg-custom">LLMesh</strong> (launched in <strong>2026</strong>), an open-source PHP AI SDK: <em>"The PHP AI SDK — works everywhere, including Laravel."</em></span>
-				</li>
-				<li class="flex items-start gap-2">
-					<span class="text-accent-custom select-none">&rarr;</span>
-					<span>Creator of <strong class="text-fg-custom">Aura CSS</strong> (<code>useaura</code> on npm, launched in <strong>2026</strong>) — a lightweight semantic attribute-based CSS library with over 1,000+ weekly downloads.</span>
-				</li>
-				<li class="flex items-start gap-2">
-					<span class="text-accent-custom select-none">&rarr;</span>
-					<span>B.Sc. in <strong>Computer Science</strong> from the University of Ibadan, Oyo State, Nigeria.</span>
-				</li>
-				<li class="flex items-start gap-2">
-					<span class="text-accent-custom select-none">&rarr;</span>
-					<span>Shipped <strong class="text-fg-custom">Omni File</strong> (in <strong>2026</strong>), osbts (npm), Wazobia AI Agent, PromptGuard, and PromptLint.</span>
-				</li>
-			</ul>
-		</div>
+		<p class="mt-10 flex flex-wrap gap-4">
+			<a class="btn btn-solid" href="mailto:fyunusa.tech@gmail.com">Email me</a>
+			<a class="btn" href="/resume">Full CV →</a>
+			<a class="btn" href="https://www.youtube.com/@real_dev_hq" target="_blank" rel="noopener noreferrer">Watch Real Dev ↗</a>
+		</p>
 	</section>
 </Layout>

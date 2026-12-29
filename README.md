@@ -1,11 +1,15 @@
 # Umar Farouk Yunusa — Personal Portfolio Website
 
-A minimal, content-first portfolio website inspired by [alexitc.com](https://alexitc.com/about/). Built for speed, premium typography, default dark mode, and static-site efficiency.
+A portfolio for a senior AI researcher and developer (and backend enthusiast), built around one idea: the site presents Umar as a sparse Mixture-of-Experts model. Loud print-poster styling, static output, a little vanilla TypeScript for the interactive parts.
+
+- **Router** (home): a toy top-2 router picks two of four "experts" to answer a prompt. It is keyword scoring plus softmax in the browser; no LLM, no network calls.
+- **Spot the broken model**: the two training runs from the sparse-upcycling case study.
+- **Break my backend**: a small queue/worker/database simulation with illustrative numbers.
 
 ## 🚀 Tech Stack
 
-- **Framework:** [Astro v5](https://astro.build) (Static Site Generation)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com) (Vite-based compile, typography-first)
+- **Framework:** [Astro 6](https://astro.build) (Static Site Generation)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com) plus a few custom component classes
 - **Blog:** Markdown/MDX files via Astro Content Collections (zero-CMS)
 - **Host Target:** Vercel, Netlify, or GitHub Pages
 
@@ -13,23 +17,16 @@ A minimal, content-first portfolio website inspired by [alexitc.com](https://ale
 
 ```text
 /
-├── public/                  # Static assets (Favicons, Open Graph images)
+├── public/                  # Static assets (favicons, Open Graph image, resume PDF)
 ├── src/
-│   ├── components/          # Reusable Astro components (FormattedDate.astro)
-│   ├── content/
-│   │   └── blog/            # MDX blog posts
-│   ├── layouts/
-│   │   └── Layout.astro     # Core layout (SEO head, Header/Footer navigation)
-│   ├── pages/
-│   │   ├── index.astro      # Home Page
-│   │   ├── about.astro      # About Page (Bio & career facts)
-│   │   ├── blog/            # Blog Listing and Slug route
-│   │   ├── projects.astro   # Projects Listing (2025/2026 splits)
-│   │   ├── resume.astro     # Styled resume with Print stylesheet support
-│   │   └── rss.xml.js       # RSS feed generation
-│   └── styles/
-│       └── global.css       # Global styles, variables, typography, and @media print
-└── astro.config.mjs         # Astro/Tailwind/MDX configuration
+│   ├── components/          # RouterConsole, LossQuiz, BackendLab, ProjectList, ...
+│   ├── content/blog/        # MDX blog posts
+│   ├── data/                # projects.ts and experience.ts: edit these to update content
+│   ├── layouts/             # Layout.astro (SEO head, header, footer)
+│   ├── lib/                 # router.ts (expert answers) and sim.ts (backend simulation)
+│   ├── pages/               # index, research, projects, resume, about, blog, 404, rss
+│   └── styles/global.css    # Colours, typography, print styles
+└── tests/                   # Router and simulation tests (npm test)
 ```
 
 ## ⚙️ Local Development

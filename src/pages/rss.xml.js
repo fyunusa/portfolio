@@ -9,7 +9,7 @@ export async function GET(context) {
 
 	return rss({
 		title: 'Umar Farouk Yunusa',
-		description: 'Senior Backend & AI Engineer building high-throughput fintech APIs and production AI pipelines.',
+		description: 'Senior AI researcher and developer: Mixture-of-Experts and RAG research, backend systems and open-source tooling.',
 		site: context.site || 'https://fyunusa.github.io',
 		items: publicPosts.map((post) => ({
 			title: post.data.title,
